@@ -1,0 +1,43 @@
+[
+  {
+    "type": "hero",
+    "props": {
+      "eyebrow": "Headless CMS demo",
+      "title": "Ship pages without shipping code.",
+      "subtitle": "Content lives in data.json. The PageBuilder renders it. Adding a section is just a new object.",
+      "cta": "Get started"
+    }
+  },
+  {
+    "type": "pricing",
+    "props": {
+      "title": "Simple pricing",
+      "plans": [
+        {
+          "name": "Starter",
+          "price": "$0",
+          "description": "For side projects",
+          "features": ["1 page", "Community support", "JSON content"]
+        },
+        {
+          "name": "Pro",
+          "price": "$29",
+          "description": "For growing teams",
+          "features": ["Unlimited pages", "Priority support", "Custom components"]
+        },
+        {
+          "name": "Enterprise",
+          "price": "Custom",
+          "description": "For large teams",
+          "features": ["SSO", "SLA", "Dedicated support"]
+        }
+      ]
+    }
+  },
+  {
+    "type": "slider",
+    "props": {
+      "images": ["/one.jpg", "/two.jpg"]
+    }
+  }
+]

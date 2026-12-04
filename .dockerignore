@@ -1,0 +1,16 @@
+node_modules
+.next
+.git
+.gitignore
+.github
+coverage
+docs
+scripts
+tests
+.env*
+.DS_Store
+README.md
+PROMPT_LOG.md
+requirements-demo.txt
+vitest.config.mts
+vitest.setup.ts

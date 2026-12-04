@@ -1,0 +1,73 @@
+
+== Environment ==
+$ node --version
+v24.13.0
+$ npm --version
+11.6.2
+
+== Unit tests: unknown component type ==
+$ npm test -- --reporter=verbose
+
+> dynamic-page-renderer@1.0.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v5.1.2 /Users/adry1515/Documents/TestFrontend
+
+ ✓ tests/PageBuilder.test.tsx > PageBuilder > renders the components listed in the CMS data 50ms
+ ✓ tests/PageBuilder.test.tsx > PageBuilder > does not crash when the CMS requests an unknown component type 4ms
+ ✓ tests/PageBuilder.test.tsx > PageBuilder > renders nothing for an unknown component type 1ms
+ ✓ tests/PageBuilder.test.tsx > PageBuilder > handles the real data.json file, including its unsupported slider 9ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  00:15:51
+   Duration  591ms (environment 71%, tests 12%, setup 12%, import 4%, transform 2%, worker 1%)
+
+
+== Production build ==
+$ npm run build
+
+> dynamic-page-renderer@1.0.0 build
+> next build
+
+▲ Next.js 16.5.0 (Turbopack)
+✓ Running next.config.ts took 123ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 174ms
+  Running TypeScript ...
+  Finished TypeScript in 549ms ...
+  Collecting page data using 4 workers ...
+  Generating static pages using 4 workers (0/3) ...
+PageBuilder: unknown component type "slider" skipped.
+✓ Generating static pages using 4 workers (3/3) in 40ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+└ ○ /_not-found
+
+
+○  (Static)  prerendered as static content
+
+
+== Running app: real HTTP checks ==
+▲ Next.js 16.5.0
+- Local:         http://127.0.0.1:3200
+- Network:       http://127.0.0.1:3200
+✓ Ready in 0ms
+✓ Running next.config took 1.1ms
+$ curl -s http://127.0.0.1:3200 | grep -E "Ship pages|Simple pricing|Starter"
+Ship pages without shipping code.
+Simple pricing
+Starter
+
+$ grep -c '"type": "slider"' data/data.json
+1
+
+$ curl -s http://127.0.0.1:3200 | grep -c slider || true
+0
+
+== Demo complete ==
+Unknown type handled: page rendered, slider skipped, 4/4 tests green.
