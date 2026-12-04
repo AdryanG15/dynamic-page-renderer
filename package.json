@@ -2,6 +2,11 @@
   "name": "dynamic-page-renderer",
   "version": "1.0.0",
   "private": true,
+  "description": "CMS-driven page renderer with a registry allowlist and a safe unknown-type fallback.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
